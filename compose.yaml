@@ -1,0 +1,36 @@
+name: mailu-cli
+
+x-labels: &labels
+  local.repo: mailu-cli
+  local.purpose: dev and test runner
+  local.lifecycle: disposable
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mailu-cli-dev
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+    working_dir: /app
+    volumes:
+      - .:/app
+      - uv_cache:/uv-cache
+    labels:
+      <<: *labels
+
+volumes:
+  uv_cache:
+    name: mailu-cli_uv-cache
+    labels:
+      local.repo: mailu-cli
+      local.purpose: uv package cache
+      local.lifecycle: cache
+
+networks:
+  default:
+    name: mailu-cli-net
+    labels:
+      local.repo: mailu-cli
+      local.purpose: dev runner network
+      local.lifecycle: disposable
