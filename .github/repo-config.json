@@ -39,11 +39,11 @@
   "x-comment-topics": "https://docs.github.com/en/rest/repos/repos#replace-all-repository-topics",
   "topics": {
     "names": [
-      "mailu",
       "cli",
+      "mailu",
+      "python",
       "rest-api",
-      "uvx",
-      "python"
+      "uvx"
     ]
   },
   "x-comment-branch_protection": "https://docs.github.com/en/rest/branches/branch-protection#update-branch-protection",
