@@ -80,7 +80,7 @@ jobs:
       - name: Generate SHA256 checksums
         run: |
           cd dist
-          sha256sum * > SHA256SUMS
+          sha256sum -- *.tar.gz *.whl > SHA256SUMS
 
       - name: Attest build provenance
         if: github.event_name != 'workflow_dispatch' || format('{0}', inputs.publish) == 'true'
