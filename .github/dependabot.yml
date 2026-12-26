@@ -29,3 +29,13 @@ updates:
     groups:
       docker:
         patterns: ["*"]
+
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
+    groups:
+      pre-commit:
+        patterns: ["*"]
